@@ -1,0 +1,234 @@
+[gd_scene format=3 uid="uid://d4nb785iiy647"]
+
+[ext_resource type="Script" uid="uid://bgompk44etulo" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="Script" uid="uid://0uo8sihp6c8g" path="res://scripts/order_manager.gd" id="2_om"]
+[ext_resource type="PackedScene" path="res://scenes/ThemeBackground.tscn" id="3_bg"]
+[ext_resource type="Script" uid="uid://cf6w0clu0x56e" path="res://scripts/decor_manager.gd" id="4_dm"]
+[ext_resource type="PackedScene" path="res://scenes/OrderUI.tscn" id="5_oui"]
+[ext_resource type="PackedScene" path="res://scenes/MusicPlayer.tscn" id="6_mp"]
+[ext_resource type="PackedScene" uid="uid://customer001" path="res://scenes/Customer.tscn" id="7_cust"]
+[ext_resource type="PackedScene" path="res://scenes/PaymentPanel.tscn" id="8_pp"]
+[ext_resource type="PackedScene" path="res://scenes/DecorUI.tscn" id="9_du"]
+[ext_resource type="PackedScene" path="res://scenes/CollectionUI.tscn" id="10_cu"]
+[ext_resource type="Theme" uid="uid://bm03in7e2u6t3" path="res://assets/theme/neon_cafe_theme.tres" id="11_theme"]
+[ext_resource type="PackedScene" path="res://scenes/BrewModal.tscn" id="12_bm"]
+[ext_resource type="PackedScene" path="res://scenes/TechTreeUI.tscn" id="13_tt"]
+
+[node name="Main" type="Node2D" unique_id=1460875095]
+script = ExtResource("1_main")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=641081241]
+color = Color(0.78, 0.72, 0.95, 1)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=289277843]
+position = Vector2(640, 360)
+
+[node name="ThemeBackground" parent="." unique_id=1614025520 instance=ExtResource("3_bg")]
+
+[node name="YSortRoot" type="Node2D" parent="." unique_id=1652128825]
+y_sort_enabled = true
+
+[node name="DecorPlaced" type="Node2D" parent="YSortRoot" unique_id=404024864]
+y_sort_enabled = true
+
+[node name="CustomerContainer" type="Node2D" parent="YSortRoot" unique_id=1136739214]
+y_sort_enabled = true
+
+[node name="DecorManager" type="Node2D" parent="." unique_id=1608960051]
+script = ExtResource("4_dm")
+
+[node name="Ghost" type="Sprite2D" parent="DecorManager" unique_id=181879932]
+visible = false
+modulate = Color(0.4, 1, 0.5, 0.65)
+
+[node name="RewardParticle" type="CPUParticles2D" parent="." unique_id=1882736555]
+position = Vector2(640, 400)
+emitting = false
+amount = 48
+lifetime = 1.2
+one_shot = true
+explosiveness = 0.9
+spread = 180.0
+gravity = Vector2(0, 120)
+initial_velocity_min = 80.0
+initial_velocity_max = 200.0
+scale_amount_max = 3.0
+color = Color(1, 0.45, 0.85, 0.9)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=153008377]
+
+[node name="UI" type="Control" parent="CanvasLayer" unique_id=1257727439]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("11_theme")
+
+[node name="TopBar" type="HBoxContainer" parent="CanvasLayer/UI" unique_id=293439956]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 16.0
+offset_top = 8.0
+offset_right = -16.0
+offset_bottom = 44.0
+grow_horizontal = 2
+theme_override_constants/separation = 20
+
+[node name="Spacer" type="Control" parent="CanvasLayer/UI/TopBar" unique_id=338990865]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CoinLabel" type="Label" parent="CanvasLayer/UI/TopBar" unique_id=1257096877]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "💰 0"
+
+[node name="LevelLabel" type="Label" parent="CanvasLayer/UI/TopBar" unique_id=1533625844]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Lv.1"
+
+[node name="TimeLabel" type="Label" parent="CanvasLayer/UI/TopBar" unique_id=2127773802]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "20:00"
+horizontal_alignment = 2
+
+[node name="LeftColumn" type="VBoxContainer" parent="CanvasLayer/UI" unique_id=1230717566]
+layout_mode = 1
+offset_left = 16.0
+offset_top = 52.0
+offset_right = 280.0
+offset_bottom = 640.0
+grow_vertical = 2
+theme_override_constants/separation = 10
+
+[node name="PaymentPanel" parent="CanvasLayer/UI/LeftColumn" unique_id=1397517059 instance=ExtResource("8_pp")]
+
+[node name="OrderUI" parent="CanvasLayer/UI/LeftColumn" unique_id=1639995002 instance=ExtResource("5_oui")]
+
+[node name="LeftBar" type="VBoxContainer" parent="CanvasLayer/UI/LeftColumn" unique_id=1369045392]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="AmbientToggle" type="Button" parent="CanvasLayer/UI/LeftColumn/LeftBar" unique_id=1142818897]
+layout_mode = 2
+text = "🌧 Ambient OFF"
+
+[node name="DecorBtn" type="Button" parent="CanvasLayer/UI/LeftColumn/LeftBar" unique_id=1767631077]
+layout_mode = 2
+text = "🛋 꾸미기"
+
+[node name="CollectionBtn" type="Button" parent="CanvasLayer/UI/LeftColumn/LeftBar" unique_id=973018489]
+layout_mode = 2
+text = "📖 도감"
+
+[node name="TechTreeBtn" type="Button" parent="CanvasLayer/UI/LeftColumn/LeftBar" unique_id=165093968]
+layout_mode = 2
+text = "🔬 테크트리"
+
+[node name="RewardAdBtn" type="Button" parent="CanvasLayer/UI/LeftColumn/LeftBar" unique_id=1835385890]
+layout_mode = 2
+text = "🎬 광고 보고 해금"
+
+[node name="InviteBtn" type="Button" parent="CanvasLayer/UI/LeftColumn/LeftBar" unique_id=1406295056]
+layout_mode = 2
+text = "🔗 친구 초대 (보상)"
+
+[node name="SnapshotBtn" type="Button" parent="CanvasLayer/UI/LeftColumn/LeftBar" unique_id=1985576518]
+layout_mode = 2
+text = "📸 Share Cafe"
+
+[node name="LanguageBtn" type="Button" parent="CanvasLayer/UI/LeftColumn/LeftBar" unique_id=1540141069]
+layout_mode = 2
+text = "🌐 Language"
+
+[node name="ThemeBtn" type="Button" parent="CanvasLayer/UI/LeftColumn/LeftBar"]
+layout_mode = 2
+text = "🏯 Theme"
+
+[node name="MusicPlayer" parent="CanvasLayer/UI" unique_id=138792919 instance=ExtResource("6_mp")]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -440.0
+offset_top = -300.0
+offset_right = -16.0
+offset_bottom = -56.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="DecorUI" parent="CanvasLayer/UI" unique_id=1243231989 instance=ExtResource("9_du")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+
+[node name="CollectionUI" parent="CanvasLayer/UI" unique_id=532932569 instance=ExtResource("10_cu")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+
+[node name="BrewModal" parent="CanvasLayer/UI" unique_id=1723082812 instance=ExtResource("12_bm")]
+layout_mode = 1
+
+[node name="TechTreeUI" parent="CanvasLayer/UI" unique_id=1778896457 instance=ExtResource("13_tt")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+
+[node name="AdBanner" type="PanelContainer" parent="CanvasLayer/UI" unique_id=978026900]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -52.0
+offset_right = -16.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="HBox" type="HBoxContainer" parent="CanvasLayer/UI/AdBanner" unique_id=28045321]
+layout_mode = 2
+
+[node name="AdLabel" type="Label" parent="CanvasLayer/UI/AdBanner/HBox" unique_id=1660624280]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "📢 Ad Banner Placeholder (일반 모드)"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AdToggle" type="CheckButton" parent="CanvasLayer/UI/AdBanner/HBox" unique_id=1339724609]
+layout_mode = 2
+button_pressed = true
+text = "배너 표시"
+
+[node name="DayCycle" type="Timer" parent="." unique_id=1118707973]
+wait_time = 60.0
+autostart = true
+
+[node name="OrderManager" type="Node" parent="." unique_id=650714470]
+script = ExtResource("2_om")
+customer_scene = ExtResource("7_cust")
+spawn_interval = 14.0
+
+[node name="SpawnTimer" type="Timer" parent="OrderManager" unique_id=2089840779]
+wait_time = 14.0
+autostart = true

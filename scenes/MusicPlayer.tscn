@@ -1,0 +1,325 @@
+[gd_scene load_steps=4 format=3 uid="uid://music_player001"]
+
+[ext_resource type="Script" path="res://scripts/music_player.gd" id="1_mp"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_player"]
+bg_color = Color(0.08, 0.04, 0.14, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.95, 0.35, 0.85, 0.75)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+shadow_color = Color(0.8, 0.2, 0.7, 0.25)
+shadow_size = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_progress"]
+bg_color = Color(0.12, 0.08, 0.2, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.5, 0.3, 0.7, 0.5)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="MusicPlayer" type="Control"]
+custom_minimum_size = Vector2(440, 300)
+layout_mode = 3
+anchors_preset = 0
+offset_left = 820.0
+offset_top = 400.0
+offset_right = 1260.0
+offset_bottom = 700.0
+script = ExtResource("1_mp")
+
+[node name="Glow" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -6.0
+offset_top = -6.0
+offset_right = 6.0
+offset_bottom = 6.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.7, 0.25, 0.8, 0.12)
+
+[node name="Panel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_player")
+
+[node name="Header" type="Label" parent="."]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 10.0
+offset_right = 424.0
+offset_bottom = 36.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.55, 0.9, 1)
+theme_override_font_sizes/font_size = 17
+text = "♫ LoFiHaru LP"
+horizontal_alignment = 1
+
+[node name="LP_Disc" type="Control" parent="."]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 48.0
+offset_right = 184.0
+offset_bottom = 208.0
+pivot_offset = Vector2(80, 80)
+
+[node name="DiscGlow" type="ColorRect" parent="LP_Disc"]
+layout_mode = 0
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 168.0
+offset_bottom = 168.0
+mouse_filter = 2
+color = Color(0.9, 0.3, 0.75, 0.2)
+
+[node name="DiscFace" type="ColorRect" parent="LP_Disc"]
+layout_mode = 0
+offset_right = 160.0
+offset_bottom = 160.0
+mouse_filter = 2
+color = Color(0.04, 0.04, 0.07, 1)
+
+[node name="DiscRing" type="ColorRect" parent="LP_Disc"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 14.0
+offset_right = 146.0
+offset_bottom = 146.0
+mouse_filter = 2
+color = Color(0.12, 0.08, 0.16, 1)
+
+[node name="DiscGroove1" type="ColorRect" parent="LP_Disc"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 30.0
+offset_right = 130.0
+offset_bottom = 31.0
+mouse_filter = 2
+color = Color(0.2, 0.15, 0.25, 0.5)
+
+[node name="DiscGroove2" type="ColorRect" parent="LP_Disc"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 80.0
+offset_right = 130.0
+offset_bottom = 81.0
+mouse_filter = 2
+color = Color(0.2, 0.15, 0.25, 0.4)
+
+[node name="DiscGroove3" type="ColorRect" parent="LP_Disc"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 120.0
+offset_right = 130.0
+offset_bottom = 121.0
+mouse_filter = 2
+color = Color(0.2, 0.15, 0.25, 0.35)
+
+[node name="DiscLabel" type="Label" parent="LP_Disc"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 102.0
+offset_right = 130.0
+offset_bottom = 120.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.55, 0.9, 0.85)
+theme_override_font_sizes/font_size = 10
+text = "LoFiHaru"
+horizontal_alignment = 1
+
+[node name="DiscCenter" type="ColorRect" parent="LP_Disc"]
+layout_mode = 0
+offset_left = 68.0
+offset_top = 68.0
+offset_right = 92.0
+offset_bottom = 92.0
+mouse_filter = 2
+color = Color(0.95, 0.35, 0.75, 1)
+
+[node name="DiscCenterHole" type="ColorRect" parent="LP_Disc"]
+layout_mode = 0
+offset_left = 76.0
+offset_top = 76.0
+offset_right = 84.0
+offset_bottom = 84.0
+mouse_filter = 2
+color = Color(0.05, 0.05, 0.08, 1)
+
+[node name="TrackLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 200.0
+offset_top = 52.0
+offset_right = 420.0
+offset_bottom = 88.0
+theme_override_colors/font_color = Color(0.85, 0.75, 1, 1)
+theme_override_font_sizes/font_size = 14
+text = "♪ —"
+clip_text = true
+
+[node name="Visualizer" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 200.0
+offset_top = 96.0
+offset_right = 420.0
+offset_bottom = 160.0
+theme_override_constants/separation = 4
+alignment = 2
+
+[node name="Bar0" type="ColorRect" parent="Visualizer"]
+custom_minimum_size = Vector2(8, 12)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.7, 0.4, 1, 0.5)
+
+[node name="Bar1" type="ColorRect" parent="Visualizer"]
+custom_minimum_size = Vector2(8, 20)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.65, 0.45, 1, 0.5)
+
+[node name="Bar2" type="ColorRect" parent="Visualizer"]
+custom_minimum_size = Vector2(8, 32)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.6, 0.5, 1, 0.5)
+
+[node name="Bar3" type="ColorRect" parent="Visualizer"]
+custom_minimum_size = Vector2(8, 24)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.55, 0.55, 1, 0.5)
+
+[node name="Bar4" type="ColorRect" parent="Visualizer"]
+custom_minimum_size = Vector2(8, 40)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.5, 0.6, 1, 0.5)
+
+[node name="Bar5" type="ColorRect" parent="Visualizer"]
+custom_minimum_size = Vector2(8, 28)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.48, 0.65, 1, 0.5)
+
+[node name="Bar6" type="ColorRect" parent="Visualizer"]
+custom_minimum_size = Vector2(8, 36)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.45, 0.7, 1, 0.5)
+
+[node name="Bar7" type="ColorRect" parent="Visualizer"]
+custom_minimum_size = Vector2(8, 22)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.42, 0.75, 1, 0.5)
+
+[node name="Bar8" type="ColorRect" parent="Visualizer"]
+custom_minimum_size = Vector2(8, 44)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.4, 0.8, 1, 0.5)
+
+[node name="Bar9" type="ColorRect" parent="Visualizer"]
+custom_minimum_size = Vector2(8, 30)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.42, 0.75, 1, 0.5)
+
+[node name="Bar10" type="ColorRect" parent="Visualizer"]
+custom_minimum_size = Vector2(8, 26)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.45, 0.7, 1, 0.5)
+
+[node name="Bar11" type="ColorRect" parent="Visualizer"]
+custom_minimum_size = Vector2(8, 18)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.5, 0.65, 1, 0.5)
+
+[node name="Bar12" type="ColorRect" parent="Visualizer"]
+custom_minimum_size = Vector2(8, 34)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.55, 0.6, 1, 0.5)
+
+[node name="Bar13" type="ColorRect" parent="Visualizer"]
+custom_minimum_size = Vector2(8, 38)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.6, 0.55, 1, 0.5)
+
+[node name="Bar14" type="ColorRect" parent="Visualizer"]
+custom_minimum_size = Vector2(8, 16)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.65, 0.5, 1, 0.5)
+
+[node name="Bar15" type="ColorRect" parent="Visualizer"]
+custom_minimum_size = Vector2(8, 28)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.7, 0.45, 1, 0.5)
+
+[node name="ProgressBar" type="ProgressBar" parent="."]
+layout_mode = 0
+offset_left = 200.0
+offset_top = 172.0
+offset_right = 420.0
+offset_bottom = 190.0
+theme_override_styles/background = SubResource("StyleBoxFlat_progress")
+max_value = 1.0
+step = 0.001
+show_percentage = false
+
+[node name="PlayButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = 200.0
+offset_top = 210.0
+offset_right = 260.0
+offset_bottom = 248.0
+text = "▶"
+
+[node name="NextButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = 272.0
+offset_top = 210.0
+offset_right = 332.0
+offset_bottom = 248.0
+text = "⏭"
+
+[node name="ShuffleButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = 344.0
+offset_top = 210.0
+offset_right = 404.0
+offset_bottom = 248.0
+text = "🔀"
+
+[node name="MusicLinkBtn" type="Button" parent="."]
+layout_mode = 0
+offset_left = 200.0
+offset_top = 256.0
+offset_right = 404.0
+offset_bottom = 284.0
+theme_override_font_sizes/font_size = 11
+text = "🎵 LoFiHaru — YouTube Music / Spotify"

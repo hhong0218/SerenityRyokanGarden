@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="DecorResource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/decor_resource.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "lantern_cha"
+display_name = "茶室灯"
+category = "lantern"
+price = 0
+grid_size = Vector2i(1, 1)
+level_req = 1
+is_premium = true
+texture_hint = "tea room lantern"
+premium_pack = "tea_ceremony"

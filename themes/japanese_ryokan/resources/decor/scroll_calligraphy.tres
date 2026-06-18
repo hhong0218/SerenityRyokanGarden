@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="DecorResource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/decor_resource.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "scroll_calligraphy"
+display_name = "掛軸"
+category = "decor"
+price = 50
+grid_size = Vector2i(1, 2)
+level_req = 2
+is_premium = false
+texture_hint = "calligraphy scroll"
+premium_pack = ""

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="DecorResource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/decor_resource.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "mid_stargarland"
+display_name = "별빛 갈런드"
+category = "decor"
+price = 0
+grid_size = Vector2i(3, 1)
+level_req = 1
+is_premium = true
+texture_hint = "star fairy light garland"
+premium_pack = "midnight"

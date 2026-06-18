@@ -1,0 +1,76 @@
+[gd_scene load_steps=2 format=3 uid="uid://payment_panel001"]
+
+[ext_resource type="Script" path="res://scripts/payment_panel.gd" id="1_pp"]
+
+[node name="PaymentPanel" type="Control"]
+custom_minimum_size = Vector2(248, 176)
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("1_pp")
+
+[node name="Panel" type="PanelContainer" parent="."]
+self_modulate = Color(1, 1, 1, 0.68)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Title" type="Label" parent="Panel/VBox"]
+layout_mode = 2
+text = "☕ Support"
+horizontal_alignment = 1
+
+[node name="LemonSqueezyBtn" type="Button" parent="Panel/VBox"]
+layout_mode = 2
+text = "🍋 Lemon Squeezy"
+
+[node name="StripeBtn" type="Button" parent="Panel/VBox"]
+layout_mode = 2
+text = "💳 Stripe"
+
+[node name="KofiBtn" type="Button" parent="Panel/VBox"]
+layout_mode = 2
+text = "☕ Ko-fi 후원"
+
+[node name="PremiumPanel" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -140.0
+offset_top = -100.0
+offset_right = 140.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="PremiumPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBox" type="VBoxContainer" parent="PremiumPanel/Margin"]
+layout_mode = 2
+
+[node name="PremiumTitle" type="Label" parent="PremiumPanel/Margin/VBox"]
+layout_mode = 2
+text = "✨ 프리미엄 팩"
+horizontal_alignment = 1
+
+[node name="PackList" type="VBoxContainer" parent="PremiumPanel/Margin/VBox"]
+layout_mode = 2
+
+[node name="ClosePremiumBtn" type="Button" parent="PremiumPanel/Margin/VBox"]
+layout_mode = 2
+text = "닫기"

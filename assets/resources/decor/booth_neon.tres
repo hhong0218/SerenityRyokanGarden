@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="DecorResource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/decor_resource.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "booth_neon"
+display_name = "네온 부스석"
+category = "furniture"
+price = 200
+grid_size = Vector2i(3, 2)
+level_req = 4
+is_premium = false
+texture_hint = "neon booth"
+premium_pack = ""

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="DecorResource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/decor_resource.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "poster_album"
+display_name = "앨범 포스터"
+category = "decor"
+price = 0
+grid_size = Vector2i(2, 2)
+level_req = 4
+is_premium = false
+texture_hint = "album poster"
+premium_pack = ""

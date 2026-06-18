@@ -1,0 +1,44 @@
+# Godot
+.godot/
+*.translation
+# export_presets.cfg 는 추적함(프리미엄 빌드 재현성, 비밀 없음)
+
+# Import cache
+.import/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+*.swp
+
+# Build / export
+export/*.pck
+export/*.wasm
+export/*.js
+export/*.zip
+export/*.html
+!export/lofi_custom_shell.html
+
+# User saves (local testing)
+*.json
+# 임시 카페 캡처(capture_cafe.gd 산출물 — 검증용, 커밋 안 함)
+_cap_*.png
+_cap_*.png.import
+
+# 리딤 코드 평문(판매용) — 절대 커밋 금지. 해시 화이트리스트(assets/redeem_whitelist.txt)만 커밋.
+tools/redeem_codes_out.txt
+
+# Python
+__pycache__/
+*.pyc
+
+# 텍스처/오디오 최적화 원본 백업(로컬 전용)
+assets/_orig_1024/
+assets/_orig_audio/
+
+# 웹 빌드 산출물(하위폴더) — 커밋 금지
+export/web/
+export/web_premium/

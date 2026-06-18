@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="DecorResource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/decor_resource.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "mid_armchair"
+display_name = "네이비 안락의자"
+category = "furniture"
+price = 0
+grid_size = Vector2i(2, 2)
+level_req = 1
+is_premium = true
+texture_hint = "navy cozy armchair"
+premium_pack = "midnight"

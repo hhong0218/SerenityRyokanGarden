@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="DecorResource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/decor_resource.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "washi_lamp"
+display_name = "和紙ランプ"
+category = "lantern"
+price = 65
+grid_size = Vector2i(1, 1)
+level_req = 2
+is_premium = false
+texture_hint = "washi lamp"
+premium_pack = ""

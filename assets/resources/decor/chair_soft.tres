@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="DecorResource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/decor_resource.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "chair_soft"
+display_name = "소프트 의자"
+category = "furniture"
+price = 40
+grid_size = Vector2i(1, 1)
+level_req = 1
+is_premium = false
+texture_hint = "soft chair"
+premium_pack = ""

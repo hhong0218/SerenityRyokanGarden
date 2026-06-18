@@ -1,0 +1,10 @@
+[gd_resource type="FontVariation" load_steps=5 format=3]
+
+[ext_resource type="FontFile" uid="uid://brlha2qprxrk4" path="res://assets/fonts/NotoSans-Regular.ttf" id="1_base"]
+[ext_resource type="FontFile" uid="uid://cykggq1n2nx0q" path="res://assets/fonts/NotoSansSymbols2.ttf" id="2_sym2"]
+[ext_resource type="FontFile" uid="uid://o1rbyfdw3pob" path="res://assets/fonts/NotoSansSymbols.ttf" id="3_sym"]
+[ext_resource type="FontFile" uid="uid://btd31wvxecfiq" path="res://assets/fonts/NotoEmoji-Regular.ttf" id="4_emoji"]
+
+[resource]
+base_font = ExtResource("1_base")
+fallbacks = Array[Font]([ExtResource("2_sym2"), ExtResource("3_sym"), ExtResource("4_emoji")])

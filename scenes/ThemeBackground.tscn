@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://theme_bg_facade"]
+
+[ext_resource type="Script" path="res://scripts/theme_background.gd" id="1_tb"]
+
+[node name="ThemeBackground" type="Node2D"]
+script = ExtResource("1_tb")

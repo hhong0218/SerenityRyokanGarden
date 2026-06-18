@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="DecorResource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/decor_resource.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "turntable_gold"
+display_name = "골드 턴테이블 스킨"
+category = "audio"
+price = 0
+grid_size = Vector2i(2, 1)
+level_req = 8
+is_premium = true
+texture_hint = "gold turntable"
+premium_pack = "cyberpunk"
